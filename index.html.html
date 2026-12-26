@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Shahadat Overseas RL 1222 — Passport & Visa Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A192F',
+            'navy-light': '#102A43',
+            gold: '#D4AF37',
+            'gold-dark': '#B89222',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .fade-in { animation: fadeIn 0.25s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl shadow-2xl bg-navy text-gold border border-gold/40 text-sm font-semibold"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-navy text-white border-b border-gold/30 shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <button onclick="switchView('home')" class="flex items-center gap-3 text-left">
+        <div class="w-11 h-11 rounded-xl bg-navy-light border-2 border-gold flex items-center justify-center font-extrabold text-gold text-xs">
+          1222
+        </div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">
+            AL SHAHADAT OVERSEAS <span class="text-gold text-xs border border-gold/60 px-1.5 py-0.5 rounded ml-1">RL 1222</span>
+          </div>
+          <div class="text-[11px] text-slate-300">Tarek Mansion, Banani, Dhaka 1203 • 01719366696</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-2">
+        <button onclick="switchView('home')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold">Home</button>
+        <button onclick="switchView('track')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold">Track Passport</button>
+        <button onclick="scrollToEl('countries-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold">Countries</button>
+        <button onclick="scrollToEl('contact-section')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-gold">Contact</button>
+        <button onclick="toggleLang()" id="lang-btn" class="ml-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-bold text-gold border border-gold/40">বাংলা</button>
+      </nav>
+
+      <div class="flex md:hidden items-center gap-2">
+        <button onclick="toggleLang()" class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-bold text-gold border border-gold/40">EN/বাং</button>
+        <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="p-2 rounded-lg bg-white/10 text-white">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-light border-t border-white/10 px-4 py-3 space-y-1">
+      <button onclick="switchView('home'); closeMobile();" class="block w-full text-left py-2 px-3 rounded text-sm">Home</button>
+      <button onclick="switchView('track'); closeMobile();" class="block w-full text-left py-2 px-3 rounded text-sm">Track Passport</button>
+      <button onclick="scrollToEl('countries-section'); closeMobile();" class="block w-full text-left py-2 px-3 rounded text-sm">Countries</button>
+      <button onclick="scrollToEl('contact-section'); closeMobile();" class="block w-full text-left py-2 px-3 rounded text-sm">Contact</button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="fade-in">
+      <div class="bg-gradient-to-br from-navy via-navy-light to-navy text-white py-16 sm:py-20 text-center px-4">
+        <div class="inline-block px-4 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold mb-4">
+          Government Approved Recruiting Agency • RL 1222
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold">AL SHAHADAT OVERSEAS <span class="text-gold">RL 1222</span></h1>
+        <p class="mt-2 text-lg text-gold font-semibold">আল শাহাদাত ওভারসিজ আর এল ১২২২</p>
+        <p class="mt-3 text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
+          Country-specific visa processing rules, transparent client payments, and real-time passport tracking.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <button onclick="switchView('track')" class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-navy font-bold text-sm shadow-lg">
+            Track Your Passport
+          </button>
+          <button onclick="scrollToEl('contact-section')" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-sm">
+            Contact Banani Office
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="max-w-7xl mx-auto px-4 -mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Total Clients</div>
+          <div id="stat-total" class="text-3xl font-extrabold text-navy mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Active Countries</div>
+          <div id="stat-countries" class="text-3xl font-extrabold text-navy mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Visa Approved / Ready</div>
+          <div id="stat-approved" class="text-3xl font-extrabold text-emerald-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow border border-slate-200">
+          <div class="text-xs text-slate-500 font-semibold">Pending Payments</div>
+          <div id="stat-pending-pay" class="text-3xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Countries -->
+      <div id="countries-section" class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl font-extrabold text-navy">Active Destination Countries</h2>
+          <div class="w-16 h-1 bg-gold mx-auto my-3 rounded-full"></div>
+          <p class="text-slate-600 text-sm">Each country follows its own verified processing workflow & compliance rules.</p>
+        </div>
+        <div id="countries-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Contact -->
+      <div id="contact-section" class="bg-navy text-white py-14 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Contact Our Dhaka Office</h2>
+            <p class="text-slate-300 text-sm mt-2">Tarek Mansion, Banani, Dhaka 1203</p>
+            <p class="text-gold font-bold text-sm mt-1">Mobile / WhatsApp: 01719366696</p>
+          </div>
+          <div class="flex md:justify-end">
+            <a href="https://wa.me/8801719366696" target="_blank" rel="noreferrer" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">
+              Chat on WhatsApp (01719366696)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRACK VIEW -->
+    <section id="view-track" class="hidden fade-in max-w-5xl mx-auto px-4 py-12">
+      <div class="text-center mb-8">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-navy">Passport & Visa Tracking</h1>
+        <p class="text-slate-600 text-sm mt-2">Enter your Passport Number and 4-digit PIN to see country-specific rules, status, and payment balance.</p>
+      </div>
+
+      <form onsubmit="handleTrack(event)" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 mb-8 grid grid-cols-1 sm:grid-cols-5 gap-4 items-end">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-navy mb-1">Passport Number</label>
+          <input id="track-passport" type="text" required placeholder="e.g. FJ100291" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono uppercase text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold text-navy mb-1">4-Digit PIN</label>
+          <input id="track-pin" type="password" required maxlength="4" placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono text-sm" />
+        </div>
+        <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-navy hover:bg-navy-light text-gold font-bold text-sm">Track</button>
+        <div class="sm:col-span-5 flex flex-wrap gap-4 text-xs text-slate-500">
+          <button type="button" onclick="fillDemo('FJ100291','2244')" class="text-gold-dark font-semibold hover:underline">Demo Fiji Client (FJ100291 / 2244)</button>
+          <button type="button" onclick="fillDemo('A04582789','4821')" class="text-gold-dark font-semibold hover:underline">Demo Saudi Client (A04582789 / 4821)</button>
+        </div>
+      </form>
+
+      <div id="track-result"></div>
+    </section>
+
+    <!-- ADMIN VIEW (Hidden from top nav; open via ?admin=rl1222 or footer link) -->
+    <section id="view-admin" class="hidden fade-in max-w-7xl mx-auto px-4 py-10">
+      <div id="admin-login-box" class="max-w-md mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden mt-4">
+        <div class="bg-navy text-white p-6 text-center">
+          <h1 class="text-xl font-bold">Staff Login</h1>
+          <p class="text-xs text-slate-300 mt-1">Al Shahadat Overseas RL 1222</p>
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+          <div id="admin-login-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+            <input id="admin-user" type="text" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input id="admin-pass" type="password" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-gold font-bold text-sm">Sign In</button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="bg-navy text-white p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+          <div>
+            <h1 class="text-2xl font-extrabold">Admin Dashboard</h1>
+            <p class="text-xs text-slate-300 mt-0.5">Manage clients, dropdown statuses, country rules, payments & credentials</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Print / PDF</button>
+            <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">Logout</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2 no-print">
+          <button id="tab-clients" onclick="switchAdminTab('clients')" class="admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-navy text-gold">Clients & Payments</button>
+          <button id="tab-statuses" onclick="switchAdminTab('statuses')" class="admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200">Status Dropdown Manager</button>
+          <button id="tab-countries" onclick="switchAdminTab('countries')" class="admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200">Countries & Rules</button>
+          <button id="tab-cloud" onclick="switchAdminTab('cloud')" class="admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200">Cloud Sync (Supabase)</button>
+          <button id="tab-security" onclick="switchAdminTab('security')" class="admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200">Change Login</button>
+        </div>
+
+        <div id="admin-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Client Modal -->
+  <div id="client-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden my-6">
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="client-modal-title" class="font-bold text-lg">Add Client</h3>
+        <button onclick="closeClientModal()" class="text-slate-300 hover:text-white text-xl">×</button>
+      </div>
+      <form onsubmit="saveClient(event)" class="p-6 space-y-4 text-sm max-h-[80vh] overflow-y-auto">
+        <input id="c-id" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Full Name *</label>
+            <input id="c-name" required class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Passport Number *</label>
+            <input id="c-passport" required class="w-full px-3 py-2 border rounded-xl font-mono uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">4-Digit PIN *</label>
+            <input id="c-pin" required maxlength="4" class="w-full px-3 py-2 border rounded-xl font-mono" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Destination Country *</label>
+            <select id="c-country" class="w-full px-3 py-2 border rounded-xl bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Status (Dropdown) *</label>
+            <select id="c-status" class="w-full px-3 py-2 border rounded-xl bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Payment Status</label>
+            <select id="c-pay-status" class="w-full px-3 py-2 border rounded-xl bg-white">
+              <option value="Pending">Pending</option>
+              <option value="Partial">Partial</option>
+              <option value="Paid">Paid</option>
+              <option value="Error">Error</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Total Fee (BDT)</label>
+            <input id="c-total-fee" type="number" min="0" value="0" class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Paid Amount (BDT)</label>
+            <input id="c-paid-amount" type="number" min="0" value="0" class="w-full px-3 py-2 border rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Job / Employer</label>
+            <input id="c-job" class="w-full px-3 py-2 border rounded-xl" placeholder="e.g. Resort Staff - Fiji" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Mobile / WhatsApp</label>
+            <input id="c-phone" class="w-full px-3 py-2 border rounded-xl" placeholder="017..." />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Client Photo (Upload)</label>
+          <div class="flex items-center gap-3">
+            <img id="c-photo-preview" src="https://via.placeholder.com/80?text=Photo" class="w-14 h-14 rounded-xl object-cover border" />
+            <input id="c-photo-file" type="file" accept="image/*" onchange="handlePhotoChange(event)" class="text-xs" />
+            <input id="c-photo-url" type="hidden" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Remarks</label>
+          <textarea id="c-remarks" rows="2" class="w-full px-3 py-2 border rounded-xl"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t">
+          <button type="button" onclick="closeClientModal()" class="px-4 py-2 rounded-xl border font-semibold">Cancel</button>
+          <button type="submit" class="px-6 py-2 rounded-xl bg-navy text-gold font-bold">Save Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 text-xs py-6 border-t border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>© 2026 Al Shahadat Overseas RL 1222 • Tarek Mansion, Banani, Dhaka 1203 • 01719366696</div>
+      <button onclick="switchView('admin')" class="text-slate-500 hover:text-gold transition-colors">Staff</button>
+    </div>
+  </footer>
+
+  <script>
+    // ================= CONFIG & STATE =================
+    const STORAGE_KEY = 'aso_rl1222_portal_v1';
+    const AUTH_KEY = 'aso_rl1222_auth_v1';
+    const CLOUD_KEY = 'aso_rl1222_cloud_v1';
+
+    const COUNTRY_RULES = {
+      'Fiji': {
+        label: 'Fiji / Pacific Immigration Rules',
+        stages: ['Passport & Bio Received', 'Employer Sponsorship (Fiji)', 'Immigration Work Permit Approval', 'Medical & Police Clearance', 'Visa Grant Notice', 'Travel & Handover'],
+        note: 'Fiji processing requires Ministry of Immigration work permit grant notice, character clearance, and Pacific flight compliance.'
+      },
+      'Saudi Arabia': {
+        label: 'Saudi / GCC Musaned & Enjaz Rules',
+        stages: ['Passport Received', 'Musaned Contract', 'GAMCA Medical', 'Enjaz / Visa Stamping', 'BMET Smart Card', 'Delivered'],
+        note: 'Saudi cases require GAMCA medical fitness, Musaned attestation, and embassy visa stamping.'
+      },
+      'Malaysia': {
+        label: 'Malaysia FWCMS & Calling Visa Rules',
+        stages: ['Passport Received', 'FWCMS Registration', 'Calling Visa Approval', 'Medical & Biometrics', 'e-VDR / Stamping', 'Delivered'],
+        note: 'Malaysia files follow FWCMS quota verification and calling visa approval.'
+      }
+    };
+
+    const DEFAULT_COUNTRIES = [
+      { name: 'Fiji', code: 'fj', bn: 'ফিজি', jobs: 'Agriculture, Hospitality, Trades' },
+      { name: 'Saudi Arabia', code: 'sa', bn: 'সৌদি আরব', jobs: 'Construction, Drivers, Hospitality' },
+      { name: 'Malaysia', code: 'my', bn: 'মালয়েশিয়া', jobs: 'Manufacturing, Plantation, Service' },
+      { name: 'Maldives', code: 'mv', bn: 'মালদ্বীপ', jobs: 'Resorts, Chefs, Housekeeping' },
+      { name: 'Dubai / UAE', code: 'ae', bn: 'দুবাই / ইউএই', jobs: 'Security, Technicians, Delivery' },
+      { name: 'Qatar', code: 'qa', bn: 'কাতার', jobs: 'Facilities, Electrical, Catering' },
+      { name: 'Singapore', code: 'sg', bn: 'সিঙ্গাপুর', jobs: 'Marine, Construction, Logistics' }
+    ];
+
+    const DEFAULT_STATUSES = [
+      'Passport Received',
+      'File Created',
+      'Document Processing',
+      'Visa Application',
+      'Visa Under Processing',
+      'Visa Approved',
+      'Medical / Biometrics',
+      'Visa Stamping',
+      'Passport Ready',
+      'Delivered',
+      'On Hold',
+      'Document Required',
+      'Error',
+      'Rejected',
+      'Cancelled'
+    ];
+
+    const DEFAULT_CLIENTS = [
+      {
+        id: 'c-1',
+        name: 'Md. Tareq Mahmud',
+        passport: 'FJ100291',
+        pin: '2244',
+        country: 'Fiji',
+        status: 'Immigration Work Permit Approval',
+        paymentStatus: 'Pending',
+        totalFee: 450000,
+        paidAmount: 200000,
+        job: 'Resort Maintenance - Nadi, Fiji',
+        phone: '01719366696',
+        photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces',
+        remarks: 'Fiji work permit file under final immigration review.',
+        updatedAt: '2026-12-26'
+      },
+      {
+        id: 'c-2',
+        name: 'Md. Rafiqul Islam',
+        passport: 'A04582789',
+        pin: '4821',
+        country: 'Saudi Arabia',
+        status: 'Visa Approved',
+        paymentStatus: 'Paid',
+        totalFee: 520000,
+        paidAmount: 520000,
+        job: 'Heavy Duty Driver - Riyadh',
+        phone: '01811000000',
+        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces',
+        remarks: 'Ready for biometrics & passport stamping.',
+        updatedAt: '2026-12-25'
+      }
+    ];
+
+    function normalizePaymentStatus(val) {
+      const raw = String(val || 'Pending').trim().toLowerCase();
+      if (raw === 'painding' || raw === 'pending') return 'Pending';
+      if (raw === 'paid') return 'Paid';
+      if (raw === 'partial') return 'Partial';
+      if (raw === 'error') return 'Error';
+      if (raw === 'rejected') return 'Rejected';
+      return 'Pending';
+    }
+
+    let state = loadState();
+    let authCreds = loadAuth();
+    let cloudConfig = loadCloud();
+    let currentAdminTab = 'clients';
+    let lang = 'en';
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Array.isArray(saved.clients)) {
+          saved.clients = saved.clients.map(c => ({ ...c, paymentStatus: normalizePaymentStatus(c.paymentStatus) }));
+          return saved;
+        }
+      } catch {}
+      return { countries: DEFAULT_COUNTRIES, statuses: DEFAULT_STATUSES, clients: DEFAULT_CLIENTS };
+    }
+
+    function loadAuth() {
+      try {
+        const a = JSON.parse(localStorage.getItem(AUTH_KEY));
+        if (a && a.username && a.password) return a;
+      } catch {}
+      return { username: 'ASO1222MAHE', password: 'ASO1222MAHE' };
+    }
+
+    function loadCloud() {
+      try {
+        return JSON.parse(localStorage.getItem(CLOUD_KEY)) || { url: '', anonKey: '' };
+      } catch {
+        return { url: '', anonKey: '' };
+      }
+    }
+
+    function saveState(skipCloud = false) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderHome();
+      if (!skipCloud && cloudConfig.url && cloudConfig.anonKey) {
+        syncToSupabase().catch(() => {});
+      }
+    }
+
+    // ================= SUPABASE CLOUD SYNC =================
+    async function syncToSupabase() {
+      if (!cloudConfig.url || !cloudConfig.anonKey) return;
+      const sb = window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey);
+      await sb.from('portal_state').upsert({
+        id: 'main',
+        data: state,
+        updated_at: new Date().toISOString()
+      });
+    }
+
+    async function loadFromSupabase(silent = true) {
+      if (!cloudConfig.url || !cloudConfig.anonKey) return;
+      try {
+        const sb = window.supabase.createClient(cloudConfig.url, cloudConfig.anonKey);
+        const { data, error } = await sb.from('portal_state').select('data').eq('id', 'main').single();
+        if (!error && data && data.data && Array.isArray(data.data.clients)) {
+          state = {
+            countries: data.data.countries || DEFAULT_COUNTRIES,
+            statuses: data.data.statuses || DEFAULT_STATUSES,
+            clients: data.data.clients.map(c => ({ ...c, paymentStatus: normalizePaymentStatus(c.paymentStatus) }))
+          };
+          saveState(true);
+          if (!document.getElementById('admin-dashboard').classList.contains('hidden')) renderAdminTab();
+          if (!silent) showToast('Synced latest data from Supabase!');
+        }
+      } catch (e) {
+        if (!silent) showToast('Cloud sync failed. Check URL/Key.');
+      }
+    }
+
+    // ================= UI HELPERS =================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function closeMobile() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'bn' : 'en';
+      document.getElementById('lang-btn').textContent = lang === 'en' ? 'বাংলা' : 'EN';
+      renderHome();
+    }
+
+    function switchView(view) {
+      ['home', 'track', 'admin'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      if (view === 'home') renderHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToEl(id) {
+      switchView('home');
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+
+    function getFlagUrl(countryName) {
+      const found = state.countries.find(c => c.name.toLowerCase() === String(countryName).toLowerCase());
+      const code = (found && found.code) ? found.code.toLowerCase() : 'un';
+      return `https://flagcdn.com/w40/${code}.png`;
+    }
+
+    function paymentBadge(status) {
+      const s = normalizePaymentStatus(status);
+      const map = {
+        Paid: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        Partial: 'bg-blue-100 text-blue-800 border-blue-300',
+        Pending: 'bg-amber-100 text-amber-800 border-amber-300',
+        Error: 'bg-orange-100 text-orange-800 border-orange-300',
+        Rejected: 'bg-red-100 text-red-800 border-red-300'
+      };
+      return `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${map[s] || map.Pending}">${s}</span>`;
+    }
+
+    // ================= HOME RENDER =================
+    function renderHome() {
+      document.getElementById('stat-total').textContent = state.clients.length;
+      document.getElementById('stat-countries').textContent = state.countries.length;
+      document.getElementById('stat-approved').textContent = state.clients.filter(c => /approved|ready|delivered/i.test(c.status)).length;
+      document.getElementById('stat-pending-pay').textContent = state.clients.filter(c => normalizePaymentStatus(c.paymentStatus) === 'Pending').length;
+
+      const grid = document.getElementById('countries-grid');
+      grid.innerHTML = state.countries.map(c => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex items-center gap-3">
+          <img src="https://flagcdn.com/w40/${(c.code || 'un').toLowerCase()}.png" alt="${c.name}" class="w-9 h-6 object-cover rounded border" onerror="this.style.display='none'" />
+          <div>
+            <div class="font-bold text-navy text-sm">${lang === 'bn' ? (c.bn || c.name) : c.name}</div>
+            <div class="text-xs text-slate-500">${c.jobs || 'Overseas Employment'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ================= TRACKING =================
+    function fillDemo(passport, pin) {
+      document.getElementById('track-passport').value = passport;
+      document.getElementById('track-pin').value = pin;
+    }
+
+    function handleTrack(e) {
+      e.preventDefault();
+      const p = document.getElementById('track-passport').value.trim().toUpperCase();
+      const pin = document.getElementById('track-pin').value.trim();
+      const client = state.clients.find(c => c.passport.toUpperCase() === p && String(c.pin) === pin);
+
+      const box = document.getElementById('track-result');
+      if (!client) {
+        box.innerHTML = `<div class="p-5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm font-semibold">No client found with that Passport Number and PIN.</div>`;
+        return;
+      }
+
+      const rule = COUNTRY_RULES[client.country] || {
+        label: `${client.country} Standard Processing Flow`,
+        stages: state.statuses.slice(0, 6),
+        note: `Standard visa & passport workflow for ${client.country}.`
+      };
+      const due = Math.max(0, Number(client.totalFee || 0) - Number(client.paidAmount || 0));
+
+      box.innerHTML = `
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden fade-in">
+          <div class="bg-navy text-white p-6 flex flex-col sm:flex-row items-center gap-5">
+            <img src="${client.photo || 'https://via.placeholder.com/100'}" class="w-20 h-20 rounded-2xl object-cover border-2 border-gold" />
+            <div class="flex-1 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                <h2 class="text-2xl font-extrabold">${client.name}</h2>
+                <span class="px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold">${client.status}</span>
+              </div>
+              <div class="mt-2 flex flex-wrap justify-center sm:justify-start items-center gap-3 text-xs text-slate-300">
+                <span>Passport: <strong class="text-gold font-mono">${client.passport}</strong></span>
+                <span class="inline-flex items-center gap-1.5">
+                  <img src="${getFlagUrl(client.country)}" class="w-5 h-3.5 object-cover rounded-sm" />
+                  <strong class="text-white">${client.country}</strong>
+                </span>
+                <span>Job: <strong class="text-white">${client.job || '-'}</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Country-Specific Rule Banner -->
+          <div class="p-5 bg-amber-50 border-b border-amber-200">
+            <div class="text-xs font-extrabold uppercase text-amber-900">${rule.label}</div>
+            <p class="text-sm text-amber-950 mt-1">${rule.note}</p>
+          </div>
+
+          <!-- Country Stages -->
+          <div class="p-6 border-b border-slate-100">
+            <h3 class="text-sm font-bold text-navy mb-3">Country Workflow Stages</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+              ${rule.stages.map((st, idx) => {
+                const active = st.toLowerCase() === String(client.status).toLowerCase();
+                return `<div class="p-3 rounded-xl border text-xs font-bold ${active ? 'bg-navy text-gold border-gold' : 'bg-slate-50 text-slate-600 border-slate-200'}">${idx + 1}. ${st}</div>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Payment Summary -->
+          <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50">
+            <div class="bg-white p-4 rounded-xl border">
+              <div class="text-xs text-slate-500">Payment Status</div>
+              <div class="mt-1">${paymentBadge(client.paymentStatus)}</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border">
+              <div class="text-xs text-slate-500">Total Fee</div>
+              <div class="text-lg font-extrabold text-navy">৳${Number(client.totalFee || 0).toLocaleString()}</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border">
+              <div class="text-xs text-slate-500">Paid</div>
+              <div class="text-lg font-extrabold text-emerald-700">৳${Number(client.paidAmount || 0).toLocaleString()}</div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border">
+              <div class="text-xs text-slate-500">Due</div>
+              <div class="text-lg font-extrabold text-red-600">৳${due.toLocaleString()}</div>
+            </div>
+          </div>
+
+          ${client.remarks ? `<div class="px-6 py-4 text-xs text-slate-600 border-t"><strong>Agency Remarks:</strong> ${client.remarks}</div>` : ''}
+        </div>
+      `;
+    }
+
+    // ================= ADMIN AUTH =================
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('admin-user').value.trim();
+      const p = document.getElementById('admin-pass').value;
+      const err = document.getElementById('admin-login-error');
+      if (u === authCreds.username && p === authCreds.password) {
+        err.classList.add('hidden');
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        switchAdminTab('clients');
+        showToast('Logged in to Admin Dashboard');
+      } else {
+        err.textContent = 'Invalid username or password.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-login-box').classList.remove('hidden');
+      document.getElementById('admin-user').value = '';
+      document.getElementById('admin-pass').value = '';
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        const active = btn.id === 'tab-' + tab;
+        btn.className = active
+          ? 'admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-navy text-gold'
+          : 'admin-tab px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-700 border border-slate-200';
+      });
+      renderAdminTab();
+    }
+
+    function renderAdminTab() {
+      const container = document.getElementById('admin-content');
+      if (currentAdminTab === 'clients') renderClientsTab(container);
+      if (currentAdminTab === 'statuses') renderStatusesTab(container);
+      if (currentAdminTab === 'countries') renderCountriesTab(container);
+      if (currentAdminTab === 'cloud') renderCloudTab(container);
+      if (currentAdminTab === 'security') renderSecurityTab(container);
+    }
+
+    // ================= CLIENTS & PAYMENTS TAB =================
+    function renderClientsTab(container) {
+      const totalFee = state.clients.reduce((s, c) => s + Number(c.totalFee || 0), 0);
+      const totalPaid = state.clients.reduce((s, c) => s + Number(c.paidAmount || 0), 0);
+      const totalDue = Math.max(0, totalFee - totalPaid);
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div class="bg-white p-4 rounded-2xl border">
+            <div class="text-xs text-slate-500">Total Fee</div>
+            <div class="text-2xl font-extrabold text-navy">৳${totalFee.toLocaleString()}</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border">
+            <div class="text-xs text-slate-500">Total Collected</div>
+            <div class="text-2xl font-extrabold text-emerald-700">৳${totalPaid.toLocaleString()}</div>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border">
+            <div class="text-xs text-slate-500">Total Due</div>
+            <div class="text-2xl font-extrabold text-red-600">৳${totalDue.toLocaleString()}</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border overflow-hidden">
+          <div class="p-4 border-b flex flex-wrap items-center justify-between gap-2 no-print">
+            <div class="font-bold text-navy">Client Records (${state.clients.length})</div>
+            <button onclick="openClientModal()" class="px-4 py-2 rounded-xl bg-navy text-gold text-xs font-bold">+ Add Client</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b">
+                <tr>
+                  <th class="p-3">Client</th>
+                  <th class="p-3">Country</th>
+                  <th class="p-3">Status (Dropdown)</th>
+                  <th class="p-3">Payment</th>
+                  <th class="p-3">Due</th>
+                  <th class="p-3 text-right no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y">
+                ${state.clients.map(c => {
+                  const due = Math.max(0, Number(c.totalFee || 0) - Number(c.paidAmount || 0));
+                  return `
+                    <tr>
+                      <td class="p-3">
+                        <div class="flex items-center gap-2.5">
+                          <img src="${c.photo || 'https://via.placeholder.com/60'}" class="w-9 h-9 rounded-full object-cover border" />
+                          <div>
+                            <div class="font-bold text-navy">${c.name}</div>
+                            <div class="text-xs font-mono text-slate-500">${c.passport} • PIN ${c.pin}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="p-3">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold">
+                          <img src="${getFlagUrl(c.country)}" class="w-5 h-3.5 object-cover rounded-sm" />
+                          ${c.country}
+                        </span>
+                      </td>
+                      <td class="p-3">
+                        <select onchange="quickUpdateStatus('${c.id}', this.value)" class="px-2.5 py-1.5 rounded-lg border text-xs font-bold bg-white">
+                          ${state.statuses.map(st => `<option value="${st}" ${st === c.status ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="p-3">
+                        <select onchange="quickUpdatePayment('${c.id}', this.value)" class="px-2 py-1 rounded-lg border text-xs font-bold bg-white">
+                          ${['Pending','Partial','Paid','Error','Rejected'].map(ps => `<option value="${ps}" ${normalizePaymentStatus(c.paymentStatus) === ps ? 'selected' : ''}>${ps}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="p-3 font-bold text-red-600">৳${due.toLocaleString()}</td>
+                      <td class="p-3 text-right no-print">
+                        <button onclick="openClientModal('${c.id}')" class="px-2.5 py-1 rounded bg-blue-50 text-blue-700 text-xs font-bold mr-1">Edit</button>
+                        <button onclick="deleteClient('${c.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">Delete</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function quickUpdateStatus(id, val) {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      c.status = val;
+      c.updatedAt = new Date().toISOString().split('T')[0];
+      saveState();
+      showToast('Status updated');
+    }
+
+    function quickUpdatePayment(id, val) {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      c.paymentStatus = normalizePaymentStatus(val);
+      saveState();
+      renderAdminTab();
+      showToast('Payment status updated');
+    }
+
+    function deleteClient(id) {
+      if (!confirm('Delete this client record?')) return;
+      state.clients = state.clients.filter(c => c.id !== id);
+      saveState();
+      renderAdminTab();
+      showToast('Client deleted');
+    }
+
+    // ================= STATUS DROPDOWN MANAGER =================
+    function renderStatusesTab(container) {
+      container.innerHTML = `
+        <div class="bg-white p-6 rounded-2xl border max-w-2xl space-y-5">
+          <div>
+            <h2 class="text-lg font-extrabold text-navy">Status Dropdown Manager</h2>
+            <p class="text-xs text-slate-500">Add new statuses or delete existing ones. Changes immediately update the client dropdown.</p>
+          </div>
+          <form onsubmit="addStatus(event)" class="flex gap-2">
+            <input id="new-status-input" required placeholder="e.g. Embassy Appointment Booked" class="flex-1 px-3.5 py-2.5 border rounded-xl text-sm" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-gold text-sm font-bold">+ Add</button>
+          </form>
+          <div class="flex flex-wrap gap-2">
+            ${state.statuses.map(st => `
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 border text-xs font-bold text-navy">
+                ${st}
+                <button onclick="removeStatus('${st.replace(/'/g, "\\'")}')" class="text-red-600 hover:text-red-800 font-extrabold">×</button>
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addStatus(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-status-input').value.trim();
+      if (!val) return;
+      if (!state.statuses.includes(val)) {
+        state.statuses.push(val);
+        saveState();
+        renderAdminTab();
+        showToast('Added status to dropdown');
+      }
+    }
+
+    function removeStatus(st) {
+      if (state.statuses.length <= 1) return showToast('Keep at least one status');
+      state.statuses = state.statuses.filter(x => x !== st);
+      saveState();
+      renderAdminTab();
+      showToast('Removed status');
+    }
+
+    // ================= COUNTRIES TAB =================
+    function renderCountriesTab(container) {
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <form onsubmit="addCountry(event)" class="bg-white p-6 rounded-2xl border space-y-3 h-fit">
+            <h2 class="font-extrabold text-navy">Add Country</h2>
+            <input id="ct-name" required placeholder="Country Name (e.g. Romania)" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            <input id="ct-code" required maxlength="2" placeholder="2-Letter Flag Code (e.g. ro, fj)" class="w-full px-3 py-2 border rounded-xl text-sm uppercase" />
+            <input id="ct-bn" placeholder="Bangla Name" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            <input id="ct-jobs" placeholder="Jobs" class="w-full px-3 py-2 border rounded-xl text-sm" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-navy text-gold font-bold text-sm">+ Add Country</button>
+          </form>
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border space-y-2">
+            <h2 class="font-extrabold text-navy mb-3">Active Countries</h2>
+            ${state.countries.map(c => `
+              <div class="flex items-center justify-between p-3 rounded-xl border">
+                <div class="flex items-center gap-3">
+                  <img src="https://flagcdn.com/w40/${(c.code || 'un').toLowerCase()}.png" class="w-7 h-5 object-cover rounded" />
+                  <div>
+                    <div class="font-bold text-sm text-navy">${c.name} <span class="text-xs text-slate-400">(${c.bn || ''})</span></div>
+                    <div class="text-xs text-slate-500">${c.jobs || ''}</div>
+                  </div>
+                </div>
+                <button onclick="removeCountry('${c.name.replace(/'/g, "\\'")}')" class="text-red-600 text-xs font-bold px-2 py-1 hover:bg-red-50 rounded">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addCountry(e) {
+      e.preventDefault();
+      const name = document.getElementById('ct-name').value.trim();
+      const code = document.getElementById('ct-code').value.trim().toLowerCase();
+      const bn = document.getElementById('ct-bn').value.trim();
+      const jobs = document.getElementById('ct-jobs').value.trim();
+      state.countries.push({ name, code, bn, jobs });
+      saveState();
+      renderAdminTab();
+      showToast('Country added');
+    }
+
+    function removeCountry(name) {
+      state.countries = state.countries.filter(c => c.name !== name);
+      saveState();
+      renderAdminTab();
+      showToast('Country removed');
+    }
+
+    // ================= CLOUD SYNC TAB =================
+    function renderCloudTab(container) {
+      container.innerHTML = `
+        <form onsubmit="saveCloudConfig(event)" class="bg-white p-6 rounded-2xl border max-w-xl space-y-4">
+          <h2 class="text-lg font-extrabold text-navy">Supabase Cloud Sync (All Devices)</h2>
+          <p class="text-xs text-slate-500">Enter your Supabase Project URL and anon key so every device sees updates automatically.</p>
+          <div>
+            <label class="block text-xs font-bold mb-1">Supabase URL</label>
+            <input id="sb-url" value="${cloudConfig.url || ''}" placeholder="https://xxxx.supabase.co" class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Supabase Anon Key</label>
+            <input id="sb-key" value="${cloudConfig.anonKey || ''}" placeholder="eyJ..." class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy text-gold text-sm font-bold">Save & Sync Now</button>
+            <button type="button" onclick="loadFromSupabase(false)" class="px-4 py-2.5 rounded-xl border text-sm font-bold">Pull from Cloud</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveCloudConfig(e) {
+      e.preventDefault();
+      cloudConfig = {
+        url: document.getElementById('sb-url').value.trim(),
+        anonKey: document.getElementById('sb-key').value.trim()
+      };
+      localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+      syncToSupabase().then(() => showToast('Synced to Supabase!')).catch(() => showToast('Saved; check Supabase table/RLS'));
+    }
+
+    // ================= SECURITY TAB =================
+    function renderSecurityTab(container) {
+      container.innerHTML = `
+        <form onsubmit="changeCredentials(event)" class="bg-white p-6 rounded-2xl border max-w-md space-y-4">
+          <h2 class="text-lg font-extrabold text-navy">Change Login Credentials</h2>
+          <div>
+            <label class="block text-xs font-bold mb-1">Current Password</label>
+            <input id="sec-current" type="password" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">New Username</label>
+            <input id="sec-user" required value="${authCreds.username}" class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">New Password</label>
+            <input id="sec-pass" type="password" required class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy text-gold text-sm font-bold">Update Credentials</button>
+        </form>
+      `;
+    }
+
+    function changeCredentials(e) {
+      e.preventDefault();
+      const cur = document.getElementById('sec-current').value;
+      if (cur !== authCreds.password) return showToast('Current password is incorrect');
+      authCreds = {
+        username: document.getElementById('sec-user').value.trim(),
+        password: document.getElementById('sec-pass').value
+      };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(authCreds));
+      showToast('Username & password updated!');
+    }
+
+    // ================= CLIENT MODAL =================
+    function openClientModal(id = null) {
+      const cSelect = document.getElementById('c-country');
+      const sSelect = document.getElementById('c-status');
+      cSelect.innerHTML = state.countries.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      sSelect.innerHTML = state.statuses.map(s => `<option value="${s}">${s}</option>`).join('');
+
+      if (id) {
+        const c = state.clients.find(x => x.id === id);
+        document.getElementById('client-modal-title').textContent = 'Edit Client';
+        document.getElementById('c-id').value = c.id;
+        document.getElementById('c-name').value = c.name;
+        document.getElementById('c-passport').value = c.passport;
+        document.getElementById('c-pin').value = c.pin;
+        cSelect.value = c.country;
+        sSelect.value = c.status;
+        document.getElementById('c-pay-status').value = normalizePaymentStatus(c.paymentStatus);
+        document.getElementById('c-total-fee').value = c.totalFee || 0;
+        document.getElementById('c-paid-amount').value = c.paidAmount || 0;
+        document.getElementById('c-job').value = c.job || '';
+        document.getElementById('c-phone').value = c.phone || '';
+        document.getElementById('c-photo-url').value = c.photo || '';
+        document.getElementById('c-photo-preview').src = c.photo || 'https://via.placeholder.com/80';
+        document.getElementById('c-remarks').value = c.remarks || '';
+      } else {
+        document.getElementById('client-modal-title').textContent = 'Add Client';
+        document.getElementById('c-id').value = '';
+        document.getElementById('c-name').value = '';
+        document.getElementById('c-passport').value = '';
+        document.getElementById('c-pin').value = String(Math.floor(1000 + Math.random() * 9000));
+        document.getElementById('c-pay-status').value = 'Pending';
+        document.getElementById('c-total-fee').value = 0;
+        document.getElementById('c-paid-amount').value = 0;
+        document.getElementById('c-job').value = '';
+        document.getElementById('c-phone').value = '';
+        document.getElementById('c-photo-url').value = '';
+        document.getElementById('c-photo-preview').src = 'https://via.placeholder.com/80';
+        document.getElementById('c-remarks').value = '';
+      }
+      document.getElementById('client-modal').classList.remove('hidden');
+    }
+
+    function closeClientModal() {
+      document.getElementById('client-modal').classList.add('hidden');
+    }
+
+    function handlePhotoChange(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('c-photo-url').value = reader.result;
+        document.getElementById('c-photo-preview').src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveClient(e) {
+      e.preventDefault();
+      const id = document.getElementById('c-id').value;
+      const record = {
+        id: id || 'c-' + Date.now(),
+        name: document.getElementById('c-name').value.trim(),
+        passport: document.getElementById('c-passport').value.trim().toUpperCase(),
+        pin: document.getElementById('c-pin').value.trim(),
+        country: document.getElementById('c-country').value,
+        status: document.getElementById('c-status').value,
+        paymentStatus: normalizePaymentStatus(document.getElementById('c-pay-status').value),
+        totalFee: Number(document.getElementById('c-total-fee').value || 0),
+        paidAmount: Number(document.getElementById('c-paid-amount').value || 0),
+        job: document.getElementById('c-job').value.trim(),
+        phone: document.getElementById('c-phone').value.trim(),
+        photo: document.getElementById('c-photo-url').value,
+        remarks: document.getElementById('c-remarks').value.trim(),
+        updatedAt: new Date().toISOString().split('T')[0]
+      };
+
+      if (id) {
+        state.clients = state.clients.map(c => c.id === id ? record : c);
+      } else {
+        state.clients.unshift(record);
+      }
+      saveState();
+      closeClientModal();
+      renderAdminTab();
+      showToast('Client saved');
+    }
+
+    // ================= INIT =================
+    renderHome();
+    if (new URLSearchParams(location.search).get('admin') === 'rl1222') {
+      switchView('admin');
+    }
+    loadFromSupabase(true);
+  </script>
+</body>
+</html>
